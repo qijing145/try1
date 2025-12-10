@@ -1,0 +1,301 @@
+/* Modern theme - clean, glassmorphism, subtle gradients */
+html[data-theme="modern"] {
+  --bg-dark: #0a0d14;
+  --surface-sidebar: #22252c;
+  --surface-module: #22252c;
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  /* 紫蓝主色 + 青色点缀 */
+  --primary: #6c63ff; /* indigo/violet */
+  --accent: #2ce3ff;  /* brighter cyan accent */
+  --brand-gradient: linear-gradient(135deg, #6c63ff 0%, #7b61ff 35%, #2ce3ff 100%);
+  /* 统一文本变量，覆盖全局默认的黄/粉系 */
+  --text-primary: #c7d2fe; /* light indigo */
+  --text-secondary: #93c5fd; /* soft blue */
+  --text-strong: #e6e8ec;
+  --text-muted: #9aa3b2;
+  --shadow-strong: 0 8px 30px rgba(0, 0, 0, 0.35);
+
+  /* Pastel palette (参考图配色) */
+  --pastel-a: #ADC4D4; /* 冰蓝 */
+  --pastel-b: #DFD6DB; /* 雾粉 */
+  --pastel-c: #DBCAB5; /* 暖米杏 */
+  --pastel-d: #C1D2C1; /* 清茶绿 */
+}
+
+html[data-theme="modern"] body {
+  background: #0a0d14 !important;
+  color: var(--text-strong);
+  background-image: none !important; /* 移除全局网格背景，避免视觉噪点 */
+}
+html[data-theme="modern"] body::before { display: none !important; }
+
+/* Cards */
+html[data-theme="modern"] .card,
+html[data-theme="modern"] .el-card {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Buttons */
+html[data-theme="modern"] .el-button--primary {
+  background: linear-gradient(135deg, var(--primary), #a78bfa) !important; /* 紫蓝渐变 */
+  border-color: transparent !important;
+}
+
+/* 链接颜色改为主题点缀色，移除霓虹阴影 */
+html[data-theme="modern"] a {
+  color: var(--accent) !important;
+  text-shadow: none !important;
+}
+html[data-theme="modern"] .el-button--primary:hover { filter: brightness(1.06); }
+
+/* Element Plus 全局暗色覆盖：Dialog/Dropdown/Tabs/Collapse/Popper */
+html[data-theme="modern"] .el-dialog,
+html[data-theme="modern"] .el-message-box {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--text-strong) !important;
+}
+html[data-theme="modern"] .el-dialog__title,
+html[data-theme="modern"] .el-message-box__title { color: var(--text-strong) !important; }
+html[data-theme="modern"] .el-dialog__headerbtn .el-dialog__close { color: var(--text-primary) !important; }
+
+html[data-theme="modern"] .el-dropdown-menu,
+html[data-theme="modern"] .el-select-dropdown,
+html[data-theme="modern"] .el-popper {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  color: var(--text-strong) !important;
+}
+html[data-theme="modern"] .el-dropdown-menu__item,
+html[data-theme="modern"] .el-select-dropdown__item { color: var(--text-strong) !important; }
+html[data-theme="modern"] .el-select-dropdown__item.is-selected { color: var(--accent) !important; }
+
+html[data-theme="modern"] .el-tabs__item { color: var(--text-primary) !important; }
+html[data-theme="modern"] .el-tabs__item.is-active { color: var(--text-strong) !important; }
+html[data-theme="modern"] .el-tabs__active-bar { background: var(--primary) !important; }
+
+html[data-theme="modern"] .el-collapse-item__wrap,
+html[data-theme="modern"] .el-collapse-item__content {
+  background: var(--panel-bg) !important;
+  border-color: var(--panel-border) !important;
+  color: var(--text-strong) !important;
+}
+
+/* 霓虹渐变点缀：品牌文字与主按钮 */
+html[data-theme="modern"] .brand-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text;
+  color: transparent !important;
+}
+html[data-theme="modern"] .el-button--primary {
+  background: var(--brand-gradient) !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(108, 99, 255, .22);
+}
+html[data-theme="modern"] .el-button--primary:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 26px rgba(124, 77, 255, .22), 0 6px 18px rgba(44, 227, 255, .18);
+}
+
+/* Titles */
+html[data-theme="modern"] h1, html[data-theme="modern"] h2, html[data-theme="modern"] h3 {
+  color: var(--text-strong);
+}
+/* 清除霓虹动画与强烈阴影，采用更简洁的渐变点缀 */
+html[data-theme="modern"] h1 {
+  background: linear-gradient(135deg, var(--primary), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none !important;
+  animation: none !important;
+  letter-spacing: .02em !important;
+  text-transform: none !important;
+}
+html[data-theme="modern"] h2, html[data-theme="modern"] h3 { text-shadow: none !important; letter-spacing: .02em !important; }
+
+/* Inputs */
+html[data-theme="modern"] .el-input__wrapper, html[data-theme="modern"] .el-select__wrapper {
+  background: rgba(255,255,255,.06) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+}
+
+/* List items hover */
+html[data-theme="modern"] .music-card:hover,
+html[data-theme="modern"] .result-item:hover,
+html[data-theme="modern"] .track:hover {
+  border-color: rgba(91,141,239,.45) !important;
+  box-shadow: 0 10px 26px rgba(91,141,239,.18);
+}
+
+/* Navbar/Sidebar tweaks */
+html[data-theme="modern"] .app-header {
+  background: var(--surface-sidebar) !important;
+  border-bottom: 1px solid var(--panel-border) !important;
+}
+html[data-theme="modern"] .app-sidebar {
+  background: var(--surface-sidebar) !important;
+  border-right: 1px solid var(--panel-border) !important;
+}
+
+/* Accent texts */
+html[data-theme="modern"] .track-title, html[data-theme="modern"] .brand-text { color: var(--text-strong) !important; text-shadow: none !important; }
+html[data-theme="modern"] .track-artist { color: var(--text-muted) !important; }
+
+/* Sliders */
+html[data-theme="modern"] .el-slider__bar { background: var(--primary) !important; }
+html[data-theme="modern"] .el-slider__button { border-color: var(--primary) !important; }
+
+/* 版心与留白：视图容器更大的内边距与最大宽度，现代极简留白 */
+html[data-theme="modern"] .library-view,
+html[data-theme="modern"] .search-view,
+html[data-theme="modern"] .audio-detail-view,
+html[data-theme="modern"] .home-index,
+html[data-theme="modern"] .settings-view {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 卡片更圆润、留白更大、去掉顶部彩条 */
+html[data-theme="modern"] .el-card,
+html[data-theme="modern"] .card {
+  border-radius: 16px !important;
+}
+html[data-theme="modern"] .card::before { display: none !important; }
+html[data-theme="modern"] .el-card__body { padding: 1.5rem 1.5rem !important; }
+
+/* 列表与网格间距更大，凸显留白 */
+html[data-theme="modern"] .music-grid { gap: 2.5rem !important; }
+html[data-theme="modern"] .results { gap: 1rem !important; }
+html[data-theme="modern"] .grid-cards { gap: 1.25rem !important; }
+html[data-theme="modern"] .tracks-list { gap: .75rem !important; }
+
+/* 区块间距增大 */
+html[data-theme="modern"] .block-section { margin: 2.5rem 0 !important; }
+html[data-theme="modern"] .library-header { margin-bottom: 2.5rem !important; }
+html[data-theme="modern"] .library-filters { margin-bottom: 2.5rem !important; }
+
+/* 次要文本更淡，突出留白和主层级 */
+html[data-theme="modern"] .subtitle,
+html[data-theme="modern"] .track-artist,
+html[data-theme="modern"] .time,
+html[data-theme="modern"] .section-subtitle { color: var(--text-muted) !important; }
+
+/* 次级按钮弱化，边框更轻 */
+html[data-theme="modern"] .el-button:not(.el-button--primary) {
+  border-color: rgba(0,0,0,.08) !important;
+}
+
+
+/* Modern + Light scheme overrides */
+html[data-theme="modern"][data-scheme="light"] {
+  --bg-dark: #0a0d14;
+  --surface-sidebar: #22252c;
+  --surface-module: #22252c;
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(15, 23, 42, 0.06);
+  --primary: #99b7c8; /* 取自 #ADC4D4 降饱和 */
+  --accent: #c9d7c9;  /* 取自 #C1D2C1 */
+  --text-strong: #ffffff; /* 统一白色文字 */
+  --text-primary: #f3f4f6; /* 更亮的主体文字 */
+  --text-muted: #cbd5e1;  /* 浅灰副文本 */
+  --shadow-strong: 0 12px 28px rgba(15, 23, 42, 0.08);
+  --brand-gradient: linear-gradient(135deg, var(--pastel-a) 0%, var(--pastel-b) 35%, var(--pastel-c) 68%, var(--pastel-d) 100%);
+}
+
+html[data-theme="modern"][data-scheme="light"] body {
+  background: #0a0d14 !important;
+  color: var(--text-strong) !important;
+  background-attachment: fixed;
+}
+
+/* 叠加柔化层：提升融合与氛围感 */
+html[data-theme="modern"][data-scheme="light"] body::before {
+  content: none;
+}
+
+/* Modern + Dark scheme overrides — 深色极简，遵循“绘律”统一主题 */
+html[data-theme="modern"][data-scheme="dark"] {
+  --bg-dark: #0a0d14;             /* 主背景：统一深色 */
+  --panel-bg: rgba(255,255,255,.04);
+  --panel-border: rgba(255,255,255,.06);
+  --text-strong: #e5e7eb;         /* slate-200 */
+  --text-primary: #c7cdd6;        /* slate-300 */
+  --text-muted: #8b93a1;          /* slate-400 */
+  --surface-sidebar: #22252c;
+  --surface-module: #22252c;
+}
+html[data-theme="modern"][data-scheme="dark"] body {
+  background: #0a0d14 !important;
+  color: var(--text-strong) !important;
+}
+
+/* 侧边栏与播放器容器背景 */
+html[data-theme="modern"] .app-sidebar,
+html[data-theme="modern"] .app-player {
+  background: var(--surface-sidebar) !important;
+  border-color: var(--panel-border) !important;
+}
+
+/* 各类模块卡片与行背景（统一 #22252c） */
+html[data-theme="modern"] .popular-table,
+html[data-theme="modern"] .curated-card,
+html[data-theme="modern"] .tour-pill,
+html[data-theme="modern"] .rail-item,
+html[data-theme="modern"] .music-card,
+html[data-theme="modern"] .result-item,
+html[data-theme="modern"] .sugg-card,
+html[data-theme="modern"] .track,
+html[data-theme="modern"] .stat {
+  background: var(--surface-module) !important;
+  border-color: var(--panel-border) !important;
+}
+
+/* 常见 hover 背景微调 */
+html[data-theme="modern"] .rail-item:hover,
+html[data-theme="modern"] .popular-table .row:not(.head):hover {
+  background: #262a33 !important;
+}
+html[data-theme="modern"][data-scheme="dark"] .app-header,
+html[data-theme="modern"][data-scheme="dark"] .app-sidebar,
+html[data-theme="modern"][data-scheme="dark"] .app-player {
+  background: rgba(14, 18, 23, .72) !important;
+  border-color: var(--panel-border) !important;
+}
+html[data-theme="modern"][data-scheme="dark"] .el-card,
+html[data-theme="modern"][data-scheme="dark"] .card {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28) !important;
+}
+html[data-theme="modern"][data-scheme="dark"] .track-title,
+html[data-theme="modern"][data-scheme="dark"] .brand-text { color: var(--text-strong) !important; }
+html[data-theme="modern"][data-scheme="dark"] .track-artist,
+html[data-theme="modern"][data-scheme="dark"] .subtitle,
+html[data-theme="modern"][data-scheme="dark"] .time { color: var(--text-muted) !important; }
+
+html[data-theme="modern"][data-scheme="light"] .app-header {
+  background: var(--surface-sidebar) !important;
+  border-bottom: 1px solid var(--panel-border) !important;
+}
+html[data-theme="modern"][data-scheme="light"] .app-sidebar {
+  background: var(--surface-sidebar) !important;
+  border-right: 1px solid var(--panel-border) !important;
+}
+
+/* Light 下的标题也采用简洁渐变点缀，无霓虹阴影动画 */
+html[data-theme="modern"][data-scheme="light"] h1 {
+  background: linear-gradient(135deg, var(--primary), #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: none !important;
+  animation: none !important;
+}

@@ -1,0 +1,177 @@
+/* Diffuse theme: soft blurred blobs + glassmorphism, with mobile downgrade */
+
+/* Theme variables */
+html[data-theme="diffuse"] {
+  --bg-dark: #0a0e1a;
+  --panel-bg: rgba(255, 255, 255, 0.06);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  /* 紫蓝主色 + 青/粉细微点缀 */
+  --primary: #8b5cf6; /* violet */
+  --accent: #60a5fa;  /* soft blue */
+  /* 统一文本变量，覆盖全局默认的黄/粉系 */
+  --text-primary: #dbeafe; /* very light blue */
+  --text-secondary: #c7d2fe; /* light indigo */
+  --text-strong: #eef1f6;
+  --text-muted: #a4a8b3;
+  --shadow-strong: 0 10px 34px rgba(0, 0, 0, 0.38);
+}
+
+/* Background with diffuse blobs (default) */
+html[data-theme="diffuse"] body {
+  background:
+    radial-gradient(900px 700px at 12% 8%, rgba(139, 92, 246, .22), transparent 62%), /* violet */
+    radial-gradient(1000px 800px at 88% 12%, rgba(96, 165, 250, .18), transparent 64%), /* blue */
+    radial-gradient(800px 600px at 50% 92%, rgba(34, 211, 238, .12), transparent 60%), /* cyan 点缀 */
+    var(--bg-dark);
+  color: var(--text-strong);
+  font-family: 'Poppins', 'Rajdhani', 'Orbitron', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Soft motion keyframes (weak intensity) */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes breathe-soft {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.01); opacity: .98; }
+}
+
+/* Page-specific backgrounds (by route) */
+html[data-theme="diffuse"][data-page="login"] body {
+  background:
+    radial-gradient(900px 700px at 10% 20%, rgba(139, 92, 246, .22), transparent 62%), /* violet */
+    radial-gradient(1000px 800px at 100% 0%, rgba(96, 165, 250, .20), transparent 64%), /* blue */
+    var(--bg-dark);
+}
+/* Login: weak motion */
+html[data-theme="diffuse"][data-page="login"] .logo-icon { animation: float-slow 6s ease-in-out infinite; filter: none; }
+html[data-theme="diffuse"][data-page="login"] .login-card { animation: breathe-soft 8s ease-in-out infinite; }
+html[data-theme="diffuse"][data-page="login"] .feature-item { transition: transform .3s ease, box-shadow .3s ease; }
+html[data-theme="diffuse"][data-page="login"] .feature-item:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(155,140,255,.18); }
+html[data-theme="diffuse"][data-page="home"] body {
+  background:
+    radial-gradient(1100px 800px at 0% 0%, rgba(139, 92, 246, .18), transparent 62%),
+    radial-gradient(1000px 900px at 100% 30%, rgba(96, 165, 250, .16), transparent 64%),
+    radial-gradient(800px 700px at 50% 95%, rgba(34, 211, 238, .10), transparent 60%),
+    var(--bg-dark);
+}
+/* Home hero: weak motion */
+html[data-theme="diffuse"][data-page="home"] .hero-section .hero-content { animation: breathe-soft 9s ease-in-out infinite; }
+html[data-theme="diffuse"][data-page="home"] .hero-button { transition: transform .25s ease, box-shadow .25s ease; }
+html[data-theme="diffuse"][data-page="home"] .hero-button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(91,141,239,.18); }
+html[data-theme="diffuse"][data-page="visualizer"] body {
+  background:
+    radial-gradient(1000px 900px at 12% 10%, rgba(96, 165, 250, .20), transparent 60%),
+    radial-gradient(900px 800px at 88% 18%, rgba(139, 92, 246, .18), transparent 62%),
+    radial-gradient(1200px 900px at 50% 100%, rgba(34, 211, 238, .10), transparent 60%),
+    var(--bg-dark);
+}
+/* Visualizer control cards: spacing + hover elevation */
+html[data-theme="diffuse"][data-page="visualizer"] .control-content { gap: 1rem; }
+html[data-theme="diffuse"][data-page="visualizer"] .control-card { transition: transform .25s ease, box-shadow .25s ease; }
+html[data-theme="diffuse"][data-page="visualizer"] .control-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(91,141,239,.20); }
+html[data-theme="diffuse"][data-page="visualizer"] .settings-card:hover,
+html[data-theme="diffuse"][data-page="visualizer"] .canvas-card:hover,
+html[data-theme="diffuse"][data-page="visualizer"] .info-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(155,140,255,.18); }
+
+/* Glass cards use variables so they inherit theme */
+html[data-theme="diffuse"] .el-card,
+html[data-theme="diffuse"] .card {
+  background: var(--panel-bg) !important;
+  border: 1px solid var(--panel-border) !important;
+  backdrop-filter: saturate(170%) blur(16px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Primary buttons */
+html[data-theme="diffuse"] .el-button--primary {
+  background: linear-gradient(135deg, var(--primary), #60a5fa) !important; /* 紫->蓝 */
+  border-color: transparent !important;
+}
+
+/* 链接颜色用主题主色，移除霓虹阴影（与全局 Diffuse 覆盖一致，确保优先级） */
+html[data-theme="diffuse"] a {
+  color: var(--primary) !important;
+  text-shadow: none !important;
+}
+
+/* Text colors */
+html[data-theme="diffuse"] .track-title, 
+html[data-theme="diffuse"] .brand-text { color: var(--text-strong) !important; text-shadow: none !important; }
+html[data-theme="diffuse"] .track-artist { color: var(--text-muted) !important; }
+
+/* Hover elevation */
+html[data-theme="diffuse"] .music-card:hover,
+html[data-theme="diffuse"] .result-item:hover,
+html[data-theme="diffuse"] .track:hover {
+  border-color: rgba(99,102,241,.45) !important; /* indigo */
+  box-shadow: 0 12px 30px rgba(99,102,241,.22);
+}
+
+/* Sliders */
+html[data-theme="diffuse"] .el-slider__bar { background: var(--primary) !important; }
+html[data-theme="diffuse"] .el-slider__button { border-color: var(--primary) !important; }
+
+/* Header/Sidebar translucency */
+html[data-theme="diffuse"] .app-header {
+  background: rgba(12, 16, 30, .55) !important;
+  border-bottom: 1px solid rgba(255,255,255,.06) !important;
+}
+html[data-theme="diffuse"] .app-sidebar {
+  background: rgba(12, 16, 30, .55) !important;
+  border-right: 1px solid rgba(255,255,255,.06) !important;
+}
+
+/* Motion & mobile downgrade */
+@media (max-width: 768px) {
+  html[data-theme="diffuse"] body {
+    background:
+      radial-gradient(700px 500px at 10% 10%, rgba(155,140,255,.16), transparent 60%),
+      radial-gradient(800px 600px at 90% 20%, rgba(255,122,182,.14), transparent 60%),
+      var(--bg-dark);
+  }
+  html[data-theme="diffuse"] .el-card,
+  html[data-theme="diffuse"] .card {
+    backdrop-filter: saturate(140%) blur(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="diffuse"] * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Diffuse + Light scheme overrides */
+html[data-theme="diffuse"][data-scheme="light"] {
+  --bg-dark: #f6f7fb; /* page background in light */
+  --panel-bg: rgba(255, 255, 255, 0.88);
+  --panel-border: rgba(0, 0, 0, 0.08);
+  --primary: #7c3aed; /* slightly deeper violet for light */
+  --accent: #3b82f6;  /* blue for links and accents */
+  --text-strong: #111827; /* gray-900 */
+  --text-primary: #1f2937; /* gray-800 */
+  --text-muted: #6b7280;  /* gray-500 */
+  --shadow-strong: 0 14px 30px rgba(0, 0, 0, 0.12);
+}
+
+html[data-theme="diffuse"][data-scheme="light"] body {
+  background:
+    radial-gradient(1100px 800px at 0% 0%, rgba(124, 58, 237, .10), transparent 62%),
+    radial-gradient(1000px 900px at 100% 30%, rgba(59, 130, 246, .08), transparent 64%),
+    var(--bg-dark) !important;
+  color: var(--text-strong) !important;
+}
+
+html[data-theme="diffuse"][data-scheme="light"] .app-header {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-bottom: 1px solid rgba(0,0,0,.06) !important;
+}
+html[data-theme="diffuse"][data-scheme="light"] .app-sidebar {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border-right: 1px solid rgba(0,0,0,.06) !important;
+}
+
+

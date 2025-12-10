@@ -1,0 +1,665 @@
+/* Element Plus 蒸汽波主题覆盖样式（在 diffuse 主题下弱化） */
+
+/* ============================================
+   按钮组件 - 霓虹风格
+   ============================================ */
+.el-button {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+html[data-theme="diffuse"] .el-button--primary { background: linear-gradient(135deg, var(--primary), #c0b9ff); border: none; box-shadow: var(--shadow-strong); }
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background: linear-gradient(45deg, #01cdfe, #b967ff, #ff71ce);
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 30px rgba(255, 113, 206, 0.7), 0 0 20px rgba(1, 205, 254, 0.5);
+  transform: translateY(-2px);
+}
+
+html[data-theme="diffuse"] .el-button--default { background: var(--panel-bg); border: 1px solid var(--panel-border); color: var(--text-strong); }
+
+.el-button--default:hover,
+.el-button--default:focus {
+  background: rgba(26, 31, 58, 0.9);
+  border-color: var(--vaporwave-pink);
+  color: var(--vaporwave-pink);
+  box-shadow: 0 0 15px rgba(255, 113, 206, 0.4);
+}
+
+.el-button.is-text {
+  color: var(--vaporwave-cyan);
+  text-shadow: 0 0 10px var(--vaporwave-cyan);
+}
+
+.el-button.is-text:hover {
+  color: var(--vaporwave-pink);
+  text-shadow: 0 0 15px var(--vaporwave-pink);
+  background: rgba(255, 113, 206, 0.1);
+}
+
+/* ============================================
+   输入框组件 - 霓虹边框
+   ============================================ */
+.el-input__wrapper {
+  background: rgba(10, 14, 39, 0.8);
+  border: 2px solid rgba(1, 205, 254, 0.3);
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.el-input__wrapper:hover {
+  border-color: rgba(1, 205, 254, 0.6);
+  box-shadow: 0 0 10px rgba(1, 205, 254, 0.3);
+}
+
+.el-input__wrapper.is-focus {
+  border-color: var(--vaporwave-cyan);
+  box-shadow: 0 0 20px rgba(1, 205, 254, 0.5);
+}
+
+.el-input__inner {
+  color: var(--vaporwave-yellow);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+}
+
+.el-input__inner::placeholder {
+  color: rgba(185, 103, 255, 0.5);
+}
+
+.el-input__prefix-inner,
+.el-input__suffix-inner {
+  color: var(--vaporwave-cyan);
+}
+
+/* ============================================
+   下拉菜单 - 玻璃态效果
+   ============================================ */
+.el-dropdown-menu {
+  background: rgba(10, 14, 39, 0.95);
+  border: 2px solid var(--vaporwave-cyan);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(1, 205, 254, 0.5);
+  backdrop-filter: blur(20px);
+  padding: 8px;
+}
+
+.el-dropdown-menu__item {
+  color: var(--vaporwave-cyan);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.el-dropdown-menu__item:hover {
+  background: rgba(255, 113, 206, 0.2);
+  color: var(--vaporwave-pink);
+  box-shadow: 0 0 15px rgba(255, 113, 206, 0.3);
+}
+
+/* ============================================
+   菜单组件 - 侧边栏样式
+   ============================================ */
+.el-menu {
+  background: transparent;
+  border: none;
+}
+
+.el-menu-item {
+  color: var(--vaporwave-cyan);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 4px 16px;
+}
+
+.el-menu-item:hover {
+  background: rgba(255, 113, 206, 0.15);
+  color: var(--vaporwave-pink);
+  box-shadow: 0 0 15px rgba(255, 113, 206, 0.3);
+  transform: translateX(5px);
+}
+
+.el-menu-item.is-active {
+  background: linear-gradient(45deg, #ff71ce, #b967ff, #01cdfe);
+  color: #0a0e27;
+  font-weight: 700;
+  box-shadow: 0 0 20px rgba(1, 205, 254, 0.5);
+}
+
+.el-menu-item .el-icon {
+  color: inherit;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+/* ============================================
+   对话框 - 霓虹玻璃效果
+   ============================================ */
+.el-dialog {
+  background: rgba(10, 14, 39, 0.95);
+  border: 2px solid var(--vaporwave-pink);
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(255, 113, 206, 0.6);
+  backdrop-filter: blur(30px);
+}
+
+.el-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe, #05ffa1);
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid rgba(255, 113, 206, 0.3);
+  padding: 24px 24px 16px;
+}
+
+.el-dialog__title {
+  color: var(--vaporwave-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px var(--vaporwave-pink);
+}
+
+.el-dialog__headerbtn .el-dialog__close {
+  color: var(--vaporwave-cyan);
+  font-size: 20px;
+  transition: all 0.3s ease;
+}
+
+.el-dialog__headerbtn .el-dialog__close:hover {
+  color: var(--vaporwave-pink);
+  text-shadow: 0 0 15px var(--vaporwave-pink);
+  transform: rotate(90deg);
+}
+
+.el-dialog__body {
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+.el-overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+/* ============================================
+   上传组件 - 霓虹拖拽区域
+   ============================================ */
+.el-upload {
+  width: 100%;
+}
+
+.el-upload-dragger {
+  background: rgba(10, 14, 39, 0.6);
+  border: 3px dashed var(--vaporwave-cyan);
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.el-upload-dragger:hover {
+  border-color: var(--vaporwave-pink);
+  background: rgba(26, 31, 58, 0.8);
+  box-shadow: 0 0 30px rgba(255, 113, 206, 0.4);
+}
+
+.el-upload-dragger .el-icon--upload {
+  color: var(--vaporwave-cyan);
+  font-size: 48px;
+  filter: drop-shadow(0 0 20px var(--vaporwave-cyan));
+}
+
+.el-upload__text {
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.el-upload__text em {
+  color: var(--vaporwave-pink);
+  font-weight: 600;
+  text-shadow: 0 0 10px var(--vaporwave-pink);
+}
+
+.el-upload__tip {
+  color: var(--vaporwave-purple);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+}
+
+/* ============================================
+   滑块组件 - 霓虹轨道
+   ============================================ */
+.el-slider__runway {
+  background: rgba(26, 31, 58, 0.6);
+  border-radius: 4px;
+  height: 6px;
+}
+
+.el-slider__bar {
+  background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe);
+  box-shadow: 0 0 10px rgba(255, 113, 206, 0.5);
+  border-radius: 4px;
+}
+
+.el-slider__button {
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--vaporwave-cyan);
+  background: #0f1318;
+  box-shadow: 0 0 15px rgba(1, 205, 254, 0.7);
+  transition: all 0.3s ease;
+}
+
+.el-slider__button:hover {
+  transform: scale(1.2);
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 20px rgba(255, 113, 206, 0.8);
+}
+
+/* ============================================
+   头像组件 - 霓虹边框
+   ============================================ */
+.el-avatar {
+  border: 2px solid var(--vaporwave-cyan);
+  box-shadow: 0 0 15px rgba(1, 205, 254, 0.5);
+  transition: all 0.3s ease;
+  background: linear-gradient(135deg, #ff71ce, #b967ff);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.el-avatar:hover {
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 25px rgba(255, 113, 206, 0.7);
+  transform: scale(1.05);
+}
+
+/* ============================================
+   图标组件 - 霓虹发光
+   ============================================ */
+.el-icon {
+  transition: all 0.3s ease;
+}
+
+.el-icon:hover {
+  filter: drop-shadow(0 0 10px currentColor);
+  transform: scale(1.1);
+}
+
+/* ============================================
+   消息提示 - 霓虹通知
+   ============================================ */
+.el-message {
+  background: rgba(10, 14, 39, 0.95);
+  border: 2px solid var(--vaporwave-cyan);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(1, 205, 254, 0.5);
+  backdrop-filter: blur(20px);
+}
+
+.el-message__content {
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 500;
+}
+
+.el-message--success {
+  border-color: #05ffa1;
+  box-shadow: 0 0 30px rgba(5, 255, 161, 0.5);
+}
+
+.el-message--warning {
+  border-color: var(--vaporwave-yellow);
+  box-shadow: 0 0 30px rgba(255, 251, 150, 0.5);
+}
+
+.el-message--error {
+  border-color: var(--vaporwave-orange);
+  box-shadow: 0 0 30px rgba(255, 108, 0, 0.5);
+}
+
+.el-message--info {
+  border-color: var(--vaporwave-purple);
+  box-shadow: 0 0 30px rgba(185, 103, 255, 0.5);
+}
+
+/* ============================================
+   加载动画 - 霓虹旋转
+   ============================================ */
+.el-loading-mask {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(5px);
+}
+
+.el-loading-spinner .circular {
+  stroke: var(--vaporwave-cyan);
+  filter: drop-shadow(0 0 20px var(--vaporwave-cyan));
+}
+
+.el-loading-text {
+  color: var(--vaporwave-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-shadow: 0 0 15px var(--vaporwave-pink);
+}
+
+/* ============================================
+   卡片组件 - 玻璃态霓虹
+   ============================================ */
+html[data-theme="diffuse"] .el-card { background: var(--panel-bg); border: 1px solid var(--panel-border); box-shadow: var(--shadow-strong); backdrop-filter: blur(16px); }
+
+.el-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe);
+  opacity: 0.8;
+}
+
+.el-card:hover {
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 30px rgba(255, 113, 206, 0.5);
+  transform: translateY(-4px);
+}
+
+.el-card__header {
+  background: rgba(10, 14, 39, 0.5);
+  border-bottom: 1px solid rgba(255, 113, 206, 0.3);
+  color: var(--vaporwave-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.el-card__body {
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+/* ============================================
+   标签页 - 霓虹指示器
+   ============================================ */
+.el-tabs__header {
+  border-bottom: 2px solid rgba(1, 205, 254, 0.3);
+}
+
+.el-tabs__nav {
+  background: transparent;
+}
+
+.el-tabs__item {
+  color: var(--vaporwave-cyan);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+}
+
+.el-tabs__item:hover {
+  color: var(--vaporwave-pink);
+  text-shadow: 0 0 10px var(--vaporwave-pink);
+}
+
+.el-tabs__item.is-active {
+  color: var(--vaporwave-pink);
+  text-shadow: 0 0 15px var(--vaporwave-pink);
+}
+
+.el-tabs__active-bar {
+  background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe);
+  height: 3px;
+  box-shadow: 0 0 10px rgba(255, 113, 206, 0.7);
+}
+
+/* ============================================
+   进度条 - 霓虹填充
+   ============================================ */
+.el-progress__text {
+  color: var(--vaporwave-cyan);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--vaporwave-cyan);
+}
+
+.el-progress-bar__outer {
+  background: rgba(26, 31, 58, 0.6);
+  border-radius: 4px;
+}
+
+.el-progress-bar__inner {
+  background: linear-gradient(90deg, #ff71ce, #b967ff, #01cdfe);
+  box-shadow: 0 0 10px rgba(255, 113, 206, 0.5);
+  border-radius: 4px;
+}
+
+/* ============================================
+   表格组件 - 赛博网格
+   ============================================ */
+.el-table {
+  background: rgba(10, 14, 39, 0.8);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(1, 205, 254, 0.3);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell {
+  background: rgba(26, 31, 58, 0.9);
+  color: var(--vaporwave-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 2px solid var(--vaporwave-cyan);
+}
+
+.el-table tr {
+  background: transparent;
+}
+
+.el-table td.el-table__cell {
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+  border-bottom: 1px solid rgba(1, 205, 254, 0.2);
+}
+
+.el-table tbody tr:hover > td {
+  background: rgba(255, 113, 206, 0.1);
+}
+
+.el-table--striped .el-table__body tr.el-table__row--striped td {
+  background: rgba(26, 31, 58, 0.3);
+}
+
+/* ============================================
+   分页组件 - 霓虹页码
+   ============================================ */
+.el-pagination {
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.el-pagination button,
+.el-pager li {
+  background: rgba(26, 31, 58, 0.7);
+  color: var(--vaporwave-cyan);
+  border: 1px solid rgba(1, 205, 254, 0.3);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.el-pagination button:hover,
+.el-pager li:hover {
+  color: var(--vaporwave-pink);
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 15px rgba(255, 113, 206, 0.4);
+}
+
+.el-pager li.is-active {
+  background: linear-gradient(45deg, #ff71ce, #b967ff, #01cdfe);
+  color: #ffffff;
+  border-color: var(--vaporwave-cyan);
+  box-shadow: 0 0 20px rgba(1, 205, 254, 0.6);
+  font-weight: 700;
+}
+
+/* ============================================
+   复选框组件 - 霓虹勾选
+   ============================================ */
+.el-checkbox__inner {
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid rgba(1, 205, 254, 0.5);
+  border-radius: 4px;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner {
+  background: var(--gradient-vaporwave);
+  border-color: var(--vaporwave-cyan);
+  box-shadow: 0 0 15px rgba(1, 205, 254, 0.6);
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner::after {
+  border-color: #ffffff;
+}
+
+.el-checkbox__label {
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.el-checkbox:hover .el-checkbox__inner {
+  border-color: var(--vaporwave-cyan);
+  box-shadow: 0 0 10px rgba(1, 205, 254, 0.4);
+}
+
+/* ============================================
+   开关组件 - 霓虹切换
+   ============================================ */
+.el-switch__core {
+  background: rgba(26, 31, 58, 0.8);
+  border: 2px solid rgba(1, 205, 254, 0.3);
+}
+
+.el-switch.is-checked .el-switch__core {
+  background: linear-gradient(90deg, #ff71ce, #b967ff);
+  border-color: var(--vaporwave-pink);
+  box-shadow: 0 0 15px rgba(255, 113, 206, 0.5);
+}
+
+/* ============================================
+   标签组件 - 霓虹徽章
+   ============================================ */
+.el-tag {
+  background: rgba(26, 31, 58, 0.7);
+  border: 1px solid var(--vaporwave-cyan);
+  color: var(--vaporwave-cyan);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+}
+
+.el-tag--primary {
+  border-color: var(--vaporwave-cyan);
+  color: var(--vaporwave-cyan);
+  box-shadow: 0 0 10px rgba(1, 205, 254, 0.3);
+}
+
+.el-tag--success {
+  border-color: #05ffa1;
+  color: #05ffa1;
+  box-shadow: 0 0 10px rgba(5, 255, 161, 0.3);
+}
+
+.el-tag--warning {
+  border-color: var(--vaporwave-yellow);
+  color: var(--vaporwave-yellow);
+  box-shadow: 0 0 10px rgba(255, 251, 150, 0.3);
+}
+
+.el-tag--danger {
+  border-color: var(--vaporwave-orange);
+  color: var(--vaporwave-orange);
+  box-shadow: 0 0 10px rgba(255, 108, 0, 0.3);
+}
+
+/* ============================================
+   抽屉组件 - 侧边霓虹面板
+   ============================================ */
+.el-drawer {
+  background: rgba(10, 14, 39, 0.95);
+  border-left: 2px solid var(--vaporwave-cyan);
+  box-shadow: 0 0 40px rgba(1, 205, 254, 0.5);
+  backdrop-filter: blur(30px);
+}
+
+.el-drawer__header {
+  color: var(--vaporwave-pink);
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px var(--vaporwave-pink);
+  border-bottom: 1px solid rgba(255, 113, 206, 0.3);
+}
+
+.el-drawer__body {
+  color: var(--text-primary);
+}
+
+/* ============================================
+   工具提示 - 霓虹浮窗
+   ============================================ */
+.el-tooltip__popper {
+  background: rgba(10, 14, 39, 0.95);
+  border: 2px solid var(--vaporwave-cyan);
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(1, 205, 254, 0.5);
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.el-tooltip__popper[data-popper-placement^="top"] .el-popper__arrow::before {
+  border-top-color: var(--vaporwave-cyan);
+}
+
+.el-tooltip__popper[data-popper-placement^="bottom"] .el-popper__arrow::before {
+  border-bottom-color: var(--vaporwave-cyan);
+}
+
+.el-tooltip__popper[data-popper-placement^="left"] .el-popper__arrow::before {
+  border-left-color: var(--vaporwave-cyan);
+}
+
+.el-tooltip__popper[data-popper-placement^="right"] .el-popper__arrow::before {
+  border-right-color: var(--vaporwave-cyan);
+}
+

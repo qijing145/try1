@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title>绘律 - 蒸汽波音乐可视化</title>
+    <meta name="description" content="绘律：现代化音乐可视化与播放体验，支持睡眠模式、个性化主题、弥散风格。" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="绘律 - 音乐可视化系统" />
+    <meta property="og:description" content="现代音乐网站体验：可视化、睡眠模式、分享与高级搜索。" />
+    <meta property="og:image" content="<%= BASE_URL %>favicon.ico" />
+    <meta property="og:url" content="/" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="绘律 - 音乐可视化系统" />
+    <meta name="twitter:description" content="现代音乐网站体验：可视化、睡眠模式、分享与高级搜索。" />
+    
+    <!-- 引入字体：原有蒸汽波 + 几何无衬线（Poppins） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 引入Animate.css (本地) -->
+    <link rel="stylesheet" href="<%= BASE_URL %>animate.min.css">
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+
+      <div id="app"></div>
+      
+  </body>
+</html>
